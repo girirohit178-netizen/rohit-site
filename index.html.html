@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Giri Website</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,.15);
+        }
+        nav a {
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* SECTION */
+        section {
+            padding: 90px 10%;
+        }
+
+        /* HOME FRAME */
+        .frame {
+            background: #e8f1ff;
+            padding: 80px 50px;
+            border-radius: 40px;
+            border: 5px dashed #4a90e2;
+            text-align: center;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* WELCOME TEXT */
+        #welcome {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+        #welcome span {
+            display: inline-block;
+            opacity: 0;
+            animation: drop .6s forwards;
+        }
+        @keyframes drop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        /* BUTTON */
+        .btn {
+            background: red;
+            color: #fff;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: green; }
+
+        /* CONTACT */
+        .contact {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        .contact a {
+            text-decoration: none;
+            color: #0f172a;
+        }
+        .contact a:hover { color: red; }
+
+        img { border-radius: 20px; max-width: 100%; height: auto; }
+        
+        input[type="date"] {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section id="home">
+        <div class="frame">
+            <h1 id="welcome"></h1>
+            <img src="https://thumbs.dreamstime.com/b/charming-d-illustration-young-indian-boy-friendly-smile-isolated-white-background-character-wears-green-409711968.jpg" width="230" alt="Profile Illustration">
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="card">
+            <h2>Videography Booking</h2><br>
+            <img src="https://tse4.mm.bing.net/th/id/OIP.q8F24W1sc6OTd0ktM2Hd9AHaE7?rs=1&pid=ImgDetMain" style="margin-bottom:25px" alt="Camera Equipment">
+            <br>
+            <input type="date" id="start">
+            <input type="date" id="end">
+            <br><br>
+            <button class="btn" onclick="calc()">Check Price</button>
+            <h3 id="priceText" style="margin-top:20px"></h3>
+        </div>
+    </section>
+
+    <section id="contact" style="background:url('https://t3.ftcdn.net/jpg/04/06/43/96/360_F_406439650_BaUG3SjU5myg6oP2T45u1WNv1dn3PbKR.jpg') center/cover no-repeat;">
+        <div class="card" style="background:rgba(255,255,255,0.95);">
+            <h2>Contact Us</h2>
+            <div class="contact">📧 <a href="mailto:rohitgiri22202@gmail.com">rohitgiri22202@gmail.com</a></div>
+            <div class="contact">📞 +2103333333</div>
+            <div class="contact">📱 WhatsApp Available</div>
+            
+            <br>
+            <img src="https://www.adorama.com/alc/wp-content/uploads/2021/11/Types-of-Shots-for-Filmmakers-e1641493485327-1024x590.jpg" alt="Types of Camera Shots" style="margin-top:20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="card">
+            <img src="f605bee4-1b27-43ee-aae6-69e6d156549c.jpeg" width="180" alt="Rohit Giri" onerror="this.src='https://via.placeholder.com/180?text=Rohit+Giri'"><br><br>
+            <p>
+                <b>Rohit Giri</b><br>
+                3rd Year B.Tech Student<br>
+                GNIOT College, Greater Noida
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Welcome Animation Script
+        const welcome = document.getElementById('welcome');
+        ["WELCOME TO ROHIT", "WEBSITE"].forEach((t, l) => {
+            t.split("").forEach((c, i) => {
+                let s = document.createElement("span");
+                s.innerText = c === " " ? "\u00A0" : c;
+                s.style.animationDelay = (l * 10 + i) * 0.08 + "s";
+                welcome.appendChild(s);
+            });
+            welcome.appendChild(document.createElement("br"));
+        });
+
+        // Price Calculator Script
+        function calc() {
+            let startVal = document.getElementById('start').value;
+            let endVal = document.getElementById('end').value;
+            let priceText = document.getElementById('priceText');
+
+            if(!startVal || !endVal) {
+                priceText.innerText = "Please select both dates";
+                return;
+            }
+
+            let s = new Date(startVal);
+            let e = new Date(endVal);
+            let diffTime = e - s;
+            let d = (diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            if(d <= 0) {
+                priceText.innerText = "Invalid Date Range";
+                return;
+            }
+
+            let p = 0;
+            if(d == 1) p = 3000; // Base price for 1 day
+            else if(d == 2) p = 5000;
+            else if(d == 3) p = 8000;
+            else if(d <= 5) p = 10000;
+
+            priceText.innerText = p ? `${d} Days Booking – ₹${p}` : "Maximum 5 days allowed";
+        }
+    </script>
+
+</body>
+</html>
